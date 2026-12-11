@@ -3,7 +3,7 @@
 class Light < Formula
   desc "Runs stock Pi sessions behind a broker"
   homepage "https://github.com/jdtzmn/light"
-  version "0.1.0-beta.3"
+  version "0.1.0-beta.4"
   license "MIT"
 
   # The host needs Node >= 24.8; node@24 is keg-only, so the wrappers below point at it.
@@ -12,22 +12,22 @@ class Light < Formula
   on_macos do
     on_arm do
       url "https://github.com/jdtzmn/light/releases/download/v#{version}/light-#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "df5ca307b270241fb3ae80421b361cb22da5340375667483d8231e39f2b48f16"
+      sha256 "9748147810d5fe7e6cf167573287070d735c82ce1bf4ab7e690abea644e59510"
     end
     on_intel do
       url "https://github.com/jdtzmn/light/releases/download/v#{version}/light-#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "d178d2687526d06865750d25b23a549e5afa4352aacbed543c2c76d96595db0f"
+      sha256 "569cd59f9272fb2fa00cf673c7bc748e1d2da132549b98702cff0dda3182d5b5"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/jdtzmn/light/releases/download/v#{version}/light-#{version}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "9999475cd282484dd3e6919cc5cecf7f5d69f47fc1baf98569d43ba468cdd8e5"
+      sha256 "1c229459c463458008d13bc9131d04ddec8a47b34c1b22650931ef48407c1c3a"
     end
     on_intel do
       url "https://github.com/jdtzmn/light/releases/download/v#{version}/light-#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "bbaa488428d98948acf134b6f9591761cce051510f2934bb95b1e68f50825314"
+      sha256 "fa8f0a60d6596f3436f659f95d58a44931f03b4279212eb0046aa9b360398151"
     end
   end
 
