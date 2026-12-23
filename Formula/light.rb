@@ -3,31 +3,32 @@
 class Light < Formula
   desc "Runs stock Pi sessions behind a broker"
   homepage "https://github.com/jdtzmn/light"
-  version "0.1.0-beta.4"
+  version "0.1.0-beta.5"
   license "MIT"
 
-  # The host needs Node >= 24.8; node@24 is keg-only, so the wrappers below point at it.
-  depends_on "node@24"
+  # The host needs Node >= 24.8. CI runs the tests on Homebrew's current node nightly, so a new major that breaks Light
+  # shows up there first. The wrappers below point at this node, so another node earlier on PATH does not change it.
+  depends_on "node"
 
   on_macos do
     on_arm do
       url "https://github.com/jdtzmn/light/releases/download/v#{version}/light-#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "9748147810d5fe7e6cf167573287070d735c82ce1bf4ab7e690abea644e59510"
+      sha256 "0cedbb7de1630042e32a6e00cea02df51da8ac0d6971db11ad76341f5763f077"
     end
     on_intel do
       url "https://github.com/jdtzmn/light/releases/download/v#{version}/light-#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "569cd59f9272fb2fa00cf673c7bc748e1d2da132549b98702cff0dda3182d5b5"
+      sha256 "b79856806828cf8781e6801857caa1d32f9ed0207b234b105e99eefac7a570aa"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/jdtzmn/light/releases/download/v#{version}/light-#{version}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "1c229459c463458008d13bc9131d04ddec8a47b34c1b22650931ef48407c1c3a"
+      sha256 "d36936d67a8c08526c0dd13167ed1eb1b6da1a3cc6855eef0023c9a86c8d53d3"
     end
     on_intel do
       url "https://github.com/jdtzmn/light/releases/download/v#{version}/light-#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "fa8f0a60d6596f3436f659f95d58a44931f03b4279212eb0046aa9b360398151"
+      sha256 "8b03e6a30f3d6c7b832b16b96b9dd4626feaa28e289411839fad9738c18e68c6"
     end
   end
 
@@ -38,7 +39,7 @@ class Light < Formula
 
     # Wrappers rather than symlinks or write_env_script, so a LIGHT_NODE the user sets wins, and the real binaries
     # keep their names (`pkill -x lightd`).
-    node = formula_opt_bin("node@24")/"node"
+    node = formula_opt_bin("node")/"node"
     %w[light lightd].each do |name|
       (bin/name).write <<~SH
         #!/bin/sh
@@ -50,7 +51,7 @@ class Light < Formula
 
   def caveats
     <<~EOS
-      Light runs on node@24; set LIGHT_NODE to use another Node (>= 24.8).
+      Light runs on Homebrew's node; set LIGHT_NODE to use another Node (>= 24.8).
 
       Each lightd runs the host files of the release it came from, and `brew upgrade` removes the old release. A
       lightd without its files keeps its sessions, but cannot start a host for a new one. Upgrade while no session is
